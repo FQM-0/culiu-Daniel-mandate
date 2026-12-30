@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MANDATE — Rule a Nation. Remake the World.</title>
+  <meta name="description" content="Draw a random nation from the 2025 world, rule it for ten years, then survive the Great Upheaval and claim a place on the world podium.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1a25'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23f0b45c' stroke-width='4'/%3E%3Cpath d='M15 32h34M32 15c9 9 9 25 0 34M32 15c-9 9-9 25 0 34' fill='none' stroke='%23f0b45c' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M3 17h4l10-10h4"/><path d="M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.300 2.700-6 6-6s6 2.700 6 6M16 5.500a3 3 0 010 5.800M17 14c2.300.800 4 2.900 4 6"/></symbol>
+    <symbol id="i-swords" viewBox="0 0 24 24"><path d="M5 4l14 14M19 4L5 18M5 4l1 5 4-1M19 4l-1 5-4-1M8 17l-3 3M16 17l3 3"/></symbol>
+    <symbol id="i-trade" viewBox="0 0 24 24"><path d="M4 8h15l-3-3M20 16H5l3 3"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1.500 1.500M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1.500-1.500"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2 4 2 4H6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.500 4L12 5l4.500 7L21 8l-2 10H5z"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4.500 4.500L19 7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 9v5M12 17h.01"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 6v14"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.400-7-9.500A3.800 3.800 0 0112 8a3.800 3.800 0 017 2.500C19 15.600 12 20 12 20z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C10 4 4 9 4 16c0 2 1 4 1 4s5-1 9-5c3-3 5-7 6-11z"/><path d="M4 20L14 10"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M4 7h16M4 7l-2 6h4zM20 7l-2 6h4z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3M12 14v2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.500-4.500"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.800 5.700 6.200.9-4.500 4.400 1.100 6.200L12 17.300 6.400 20.200l1.100-6.200L3 9.600l6.200-.9z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 11l7 3 3 7z"/><path d="M10 14l11-11"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.200 7.800L22 12l-7.800 2.200L12 22l-2.200-7.800L2 12l7.800-2.200z"/></symbol>
+  </svg>
+
+  <div id="app" data-screen="title">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-a" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-b" aria-hidden="true"></div>
+
+    <!-- ══════════════ TITLE ══════════════ -->
+    <section id="screen-title" class="screen screen-title is-active" aria-labelledby="title-heading">
+      <header class="title-top">
+        <button class="brand" data-action="home" aria-label="Mandate home">
+          <span class="brand-mark"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+          <span class="brand-text"><strong>MANDATE</strong><small>WORLD LEADERSHIP SIM · 2025–2035</small></span>
+        </button>
+        <button class="btn btn-ghost btn-sm" data-action="howto"><svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg> How to Play</button>
+      </header>
+
+      <div class="title-layout">
+        <div class="title-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span>THE WORLD IN 2025 · YOUR MANDATE</div>
+          <h1 id="title-heading">Ten years to rule.<br><em>Then the world breaks.</em></h1>
+          <p class="lede">Draw a random nation from today's world and take its seat of power. Govern for a decade — pass laws, cut deals, forge unions, wage war. When your mandate expires, every border becomes a battlefield. Outlast the storm, become the sole surviving power, and take the top step of the world podium.</p>
+          <div class="title-actions">
+            <button id="btn-draw" class="btn btn-primary btn-xl" data-action="draw">
+              <svg class="ico" aria-hidden="true"><use href="#i-shuffle"></use></svg>
+              <span>Draw My Country</span>
+              <svg class="ico ico-end" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+            <button id="btn-draw-pvp" class="btn btn-ghost btn-xl" data-action="draw-pvp">
+              <svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg>
+              <span>2-Player Mode</span>
+              <svg class="ico ico-end" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+            <span class="micro">Solo vs AI · or 2 players + AI on one screen</span>
+          </div>
+          <ul class="title-facts">
+            <li><span class="tf-num">196</span><span>countries with real 2025 profiles</span></li>
+            <li><span class="tf-num">5:00</span><span>to govern a full decade</span></li>
+            <li><span class="tf-num">1</span><span>sole survivor wins the world</span></li>
+          </ul>
+        </div>
+
+        <div class="title-visual" aria-hidden="true">
+          <div class="world-card">
+            <div class="world-card-head"><span class="live-dot"></span><span>LIVE WORLD · 2025</span><span class="wc-tag">196 POWERS</span></div>
+            <div id="preview-map" class="preview-map"></div>
+            <div class="world-card-foot">
+              <div><span>SYSTEM</span><strong>Multipolar</strong></div>
+              <div><span>TENSION</span><strong>Rising</strong></div>
+              <div><span>MANDATE</span><strong>10 years</strong></div>
+            </div>
+          </div>
+          <div class="float-card float-a">
+            <svg class="ico" aria-hidden="true"><use href="#i-clock"></use></svg>
+            <div><span>THE DECADE</span><strong>10 years = 5:00</strong></div>
+          </div>
+          <div class="float-card float-b">
+            <svg class="ico" aria-hidden="true"><use href="#i-swords"></use></svg>
+            <div><span>THE UPHEAVAL</span><strong>196 nations → 1</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="title-foot">
+        <div class="steps-row">
+          <div class="step"><span class="step-no">01</span><div><strong>Draw</strong><p>Receive one random country and its 2025 government, economy and military profile.</p></div></div>
+          <div class="step"><span class="step-no">02</span><div><strong>Rule</strong><p>Enact laws, negotiate trade and unions, and decide when to go to war.</p></div></div>
+          <div class="step"><span class="step-no">03</span><div><strong>Survive</strong><p>When the decade ends, all hell breaks loose. Outlast every rival to become the sole surviving power.</p></div></div>
+        </div>
+        <p class="disclaimer">Country profiles reflect 2025 estimates and projections (IMF WEO, UN population data, SIPRI/IISS-style defence figures). Leaders are as of 2025. Gameplay and future events are fictional.</p>
+      </footer>
+    </section>
+
+    <!-- ══════════════ ASSIGNMENT ══════════════ -->
+    <section id="screen-assign" class="screen screen-assign" aria-live="polite">
+      <div class="assign-backdrop" aria-hidden="true"><div id="assign-map"></div></div>
+      <div class="assign-inner">
+        <header class="assign-top">
+          <button class="brand" data-action="home" aria-label="Mandate home">
+            <span class="brand-mark"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+            <span class="brand-text"><strong>MANDATE</strong><small>THE DRAW · 2025</small></span>
+          </button>
+          <span class="assign-step" id="assign-step">STEP 1 OF 2 · ASSIGNMENT</span>
+        </header>
+
+        <div id="assign-rolling" class="assign-rolling">
+          <div class="roll-orbit"><span></span><span></span><span></span></div>
+          <span class="kicker">CONVENING THE GENERAL ASSEMBLY</span>
+          <div id="roll-name" class="roll-name">—</div>
+          <p class="roll-sub">Selecting one of 196 countries at random…</p>
+        </div>
+
+        <div id="assign-reveal" class="assign-reveal" hidden></div>
+      </div>
+    </section>
+
+    <!-- ══════════════ GAME CONSOLE ══════════════ -->
+    <section id="screen-game" class="screen screen-game" aria-label="Game console">
+      <header class="hud">
+        <div class="hud-brand">
+          <span class="brand-mark sm"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+          <div><strong>MANDATE</strong><small id="hud-nation">—</small></div>
+        </div>
+        <div class="hud-timeline">
+          <div class="tl-top"><span id="phase-label">THE LONG DECADE</span><span id="year-label">2025 · YEAR 1 OF 10</span></div>
+          <div class="tl-bar"><div id="tl-fill" class="tl-fill"></div></div>
+          <div class="tl-years"><span>2025</span><span>2027</span><span>2029</span><span>2031</span><span>2033</span><span>2035</span></div>
+        </div>
+        <div class="hud-clock" id="hud-clock">
+          <span id="clock-label">UPHEAVAL IN</span>
+          <strong id="clock-value">05:00</strong>
+        </div>
+        <div class="hud-actions">
+          <div class="hud-seats" id="hud-seats" hidden></div>
+          <button class="icon-btn" data-action="howto" aria-label="How to play" title="How to play"><svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg></button>
+          <button class="btn btn-ghost btn-sm hud-pause" id="btn-pause" data-action="pause" aria-label="Pause game">
+            <svg class="ico" id="pause-icon" aria-hidden="true"><use href="#i-pause"></use></svg><span id="pause-label">Pause</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="console">
+        <aside class="nation-panel panel" id="nation-panel" aria-label="Your nation"></aside>
+
+        <section class="center-col">
+          <div class="map-panel panel">
+            <div class="panel-head map-head">
+              <div><span class="kicker">THE WORLD STAGE</span><h2>World Map</h2></div>
+              <div class="map-legend">
+                <span><i class="dot dot-you"></i>You</span>
+                <span id="legend-p2" hidden><i class="dot dot-p2"></i>Player 2</span>
+                <span><i class="dot dot-target"></i>Selected</span>
+                <span><i class="dot dot-enemy"></i>At war</span>
+                <span><i class="dot dot-neutral"></i>Non-aligned</span>
+              </div>
+            </div>
+            <div class="map-wrap" id="map-wrap">
+              <div class="map-stage" id="map-stage">
+                <div id="game-map" class="game-map"></div>
+                <div id="map-pins" class="map-pins" aria-hidden="true"></div>
+              </div>
+              <div id="map-tooltip" class="map-tooltip" hidden></div>
+              <div id="pause-overlay" class="pause-overlay" hidden>
+                <span class="kicker">MANDATE PAUSED</span>
+                <h3>The world waits.</h3>
+                <p>The clock is frozen while you catch your breath.</p>
+                <button class="btn btn-primary" data-action="resume"><svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg> Resume Rule</button>
+              </div>
+              <div class="map-hint" id="map-hint"><svg class="ico" aria-hidden="true"><use href="#i-target"></use></svg><span>Click any nation to open diplomatic channels</span></div>
+            </div>
+          </div>
+
+          <section class="feed-panel panel" aria-label="Situation room">
+            <div class="panel-head feed-head">
+              <div class="feed-title"><span class="live-dot"></span><h3>Situation Room</h3></div>
+              <div class="tension-wrap">
+                <span>GLOBAL TENSION</span>
+                <div class="tension-bar"><div id="tension-fill" class="tension-fill"></div></div>
+                <strong id="tension-value">22%</strong>
+              </div>
+            </div>
+            <div id="feed-list" class="feed-list"></div>
+          </section>
+        </section>
+
+        <aside class="command-panel panel" aria-label="Decisions and laws">
+          <div class="tabs" role="tablist" aria-label="Command tabs">
+            <button class="tab is-active" data-tab="decisions" role="tab" aria-selected="true">Decisions</button>
+            <button class="tab" data-tab="laws" role="tab" aria-selected="false">Laws</button>
+            <button class="tab" data-tab="capital" role="tab" aria-selected="false">Capital</button>
+            <button class="tab" data-tab="standings" role="tab" aria-selected="false">Standings <span id="standings-count" class="tab-badge">196</span></button>
+          </div>
+          <div id="tab-content" class="tab-content"></div>
+        </aside>
+      </main>
+
+      <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+      <div id="year-banner" class="year-banner" aria-hidden="true"></div>
+    </section>
+
+    <!-- ══════════════ MODALS & OVERLAYS ══════════════ -->
+    <div id="modal-layer" class="modal-layer" hidden>
+      <div class="modal-backdrop" data-action="close-modal"></div>
+      <div class="modal-shell" role="dialog" aria-modal="true" aria-label="Dialog">
+        <button class="modal-close" data-action="close-modal" aria-label="Close dialog"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button>
+        <div id="modal-content" class="modal-content"></div>
+      </div>
+    </div>
+
+    <div id="overlay-layer" class="overlay-layer" hidden></div>
+    <canvas id="confetti" class="confetti" hidden aria-hidden="true"></canvas>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/map-data.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/data.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/cities-data.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/engine.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
